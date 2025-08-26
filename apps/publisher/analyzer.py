@@ -15,6 +15,11 @@ class Analyzer:
 
     @staticmethod
     def choose_random_message_for_category(dataset: dict) -> list:
+        """
+        choose one random msg for every category
+        :param dataset: a dict where key = category, value = list(msgs)
+        :return: the selected list of msgs
+        """
         chosen_mags = []
         for _category, msgs in dataset.items():
             msg = msgs[random.randrange(len(msgs))]
@@ -23,11 +28,21 @@ class Analyzer:
 
     @staticmethod
     def msgs_to_dicts(msgs: list) -> list:
+        """
+        convert str msgs to dictionaries
+        :param msgs: a list of str msgs
+        :return: a converted list of dictionaries
+        """
         dicts = [Analyzer.create_dict(msg) for msg in msgs if msg]
         return dicts
 
     @staticmethod
     def create_dict(msg: str) -> dict:
+        """
+        convert msg to dictionary
+        :param msg: str msg
+        :return: converted dictionary
+        """
         pattern = re.compile(r"^([A-Za-z-]+):\s*(.*)$")
         doc = {}
         last_key = None
@@ -43,20 +58,3 @@ class Analyzer:
                 doc[last_key] += " " + line.strip()
 
         return doc
-
-
-
-    # @staticmethod
-    # def create_dict(msg:str) -> dict:
-    #     dic = {}
-    #     last_key = None
-    #     for line in msg.splitlines():
-    #         if ": " in line:
-    #             key, value = line.split(": ", 1)
-    #             key = key.lower().replace("-", "_")
-    #             dic[key] = value
-    #             last_key = key
-    #         else:
-    #             if last_key:
-    #                 dic[last_key] += "\n" + line.strip()
-    #     return dic
