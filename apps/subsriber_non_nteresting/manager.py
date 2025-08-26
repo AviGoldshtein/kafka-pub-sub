@@ -1,4 +1,4 @@
-import time
+import datetime
 from consumer import Consumer
 from dal import MsgDal
 
@@ -7,15 +7,15 @@ class Manager:
     def __init__(self):
         self.dal = MsgDal()
 
-    def consume(self):
-        messages = Consumer.get_consumer_events()
+    def consume(self) -> dict:
+        events = Consumer.get_consumer_events()
         all_messages = []
 
-        for message in messages:
-            all_messages += message.value
+        for event in events:
+            all_messages += event.value
 
         result = {
-            "timestamp": time.ctime(),
+            "timestamp": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
             "messages": all_messages
         }
 
@@ -24,5 +24,5 @@ class Manager:
             return {"msg": "data has been inserted"}
         return {"msg": "there is no data to insert"}
 
-    def get_collection_data(self):
+    def get_collection_data(self) -> list:
         return self.dal.get_collection_data()

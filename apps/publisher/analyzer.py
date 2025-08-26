@@ -13,7 +13,7 @@ class Analyzer:
         return chosen_mags
 
     @staticmethod
-    def choose_random_message_for_category(dataset: dict):
+    def choose_random_message_for_category(dataset: dict) -> list:
         chosen_mags = []
         for _category, msgs in dataset.items():
             msg = msgs[random.randrange(len(msgs))]
@@ -21,12 +21,12 @@ class Analyzer:
         return chosen_mags
 
     @staticmethod
-    def msgs_to_dicts(msgs):
+    def msgs_to_dicts(msgs: list) -> list:
         dicts = [Analyzer.create_dict(msg) for msg in msgs if msg]
         return dicts
 
     @staticmethod
-    def create_dict(msg):
+    def create_dict(msg:str) -> dict:
         dic = {}
         last_key = None
         for line in msg.splitlines():
