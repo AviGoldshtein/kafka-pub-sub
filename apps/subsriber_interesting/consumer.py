@@ -11,6 +11,5 @@ class Consumer:
         return KafkaConsumer(topic,
                                          group_id='my-group',
                                          value_deserializer=lambda m: json.loads(m.decode('ascii')),
-                                         bootstrap_servers=[bootstrap_server],
-                                         consumer_timeout_ms=10000
+                                         bootstrap_servers=[bootstrap_server]
                                       )
