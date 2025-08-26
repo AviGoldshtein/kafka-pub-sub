@@ -1,4 +1,5 @@
 import random
+import re
 
 
 class Analyzer:
@@ -26,16 +27,36 @@ class Analyzer:
         return dicts
 
     @staticmethod
-    def create_dict(msg:str) -> dict:
-        dic = {}
+    def create_dict(msg: str) -> dict:
+        pattern = re.compile(r"^([A-Za-z-]+):\s*(.*)$")
+        doc = {}
         last_key = None
+
         for line in msg.splitlines():
-            if ": " in line:
-                key, value = line.split(": ", 1)
-                key = key.lower().replace("-", "_")
-                dic[key] = value
+            m = pattern.match(line)
+            if m:
+                key, value = m.groups()
+                key = key.lower().replace("-", "_").strip()
+                doc[key] = value.strip()
                 last_key = key
-            else:
-                if last_key:
-                    dic[last_key] += "\n" + line.strip()
-        return dic
+            elif last_key:
+                doc[last_key] += " " + line.strip()
+
+        return doc
+
+
+
+    # @staticmethod
+    # def create_dict(msg:str) -> dict:
+    #     dic = {}
+    #     last_key = None
+    #     for line in msg.splitlines():
+    #         if ": " in line:
+    #             key, value = line.split(": ", 1)
+    #             key = key.lower().replace("-", "_")
+    #             dic[key] = value
+    #             last_key = key
+    #         else:
+    #             if last_key:
+    #                 dic[last_key] += "\n" + line.strip()
+    #     return dic
