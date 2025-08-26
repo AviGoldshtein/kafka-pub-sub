@@ -18,5 +18,6 @@ class Manager:
 
         self.producer.publish_message("interesting", chosen_interesting_to_dicts)
         self.producer.publish_message("non_interesting", chosen_non_interesting_to_dicts)
+        return {"msg": "data has benn published successfully"}
 
 

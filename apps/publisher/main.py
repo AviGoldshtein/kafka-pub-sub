@@ -8,4 +8,4 @@ manager = Manager()
 
 @app.get("/publish")
 def publish():
-    manager.publish()
+    return manager.publish()
