@@ -1,6 +1,6 @@
-from .loader import Loader
-from .analyzer import Analyzer
-from .producer import Producer
+from loader import Loader
+from analyzer import Analyzer
+from producer import Producer
 
 
 class Manager:

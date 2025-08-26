@@ -1,10 +1,13 @@
 from kafka import KafkaProducer
 import json
+import os
 
 
 class Producer:
     def __init__(self):
-        self.__producer = KafkaProducer(bootstrap_servers=['localhost:9092'],
+        bootstrap_server = os.getenv("KAFKA_BOOTSTRAP")
+        # self.__producer = KafkaProducer(bootstrap_servers=['localhost:9092'],
+        self.__producer = KafkaProducer(bootstrap_servers=[bootstrap_server],
                                          value_serializer=lambda x:
                                          json.dumps(x).encode('utf-8')
                                         )

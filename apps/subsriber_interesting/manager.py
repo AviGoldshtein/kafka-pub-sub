@@ -1,7 +1,6 @@
 import time
-
-from .consumer import Consumer
-from .dal import MsgDal
+from consumer import Consumer
+from dal import MsgDal
 
 
 class Manager:
@@ -20,7 +19,10 @@ class Manager:
             "messages": all_messages
         }
 
-        self.dal.insert_data(result)
+        if result['messages']:
+            self.dal.insert_data(result)
+            return {"msg": "data has been inserted"}
+        return {"msg": "there is no data to insert"}
 
     def get_collection_data(self):
         return self.dal.get_collection_data()
