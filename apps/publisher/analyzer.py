@@ -13,6 +13,14 @@ class Analyzer:
         return chosen_mags
 
     @staticmethod
+    def choose_random_message_for_category(dataset: dict):
+        chosen_mags = []
+        for _category, msgs in dataset.items():
+            msg = msgs[random.randrange(len(msgs))]
+            chosen_mags.append(msg)
+        return chosen_mags
+
+    @staticmethod
     def msgs_to_dicts(msgs):
         dicts = [Analyzer.create_dict(msg) for msg in msgs if msg]
         return dicts

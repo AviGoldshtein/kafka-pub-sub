@@ -9,11 +9,11 @@ class Manager:
 
     def publish(self):
         interesting_data = Loader.load_interesting_data()
-        chosen_interesting = Analyzer.choose_random_messages(interesting_data, amount=10)
+        chosen_interesting = Analyzer.choose_random_message_for_category(interesting_data)
         chosen_interesting_to_dicts = Analyzer.msgs_to_dicts(chosen_interesting)
 
         non_interesting_data = Loader.load_non_interesting_data()
-        chosen_non_interesting = Analyzer.choose_random_messages(non_interesting_data, amount=10)
+        chosen_non_interesting = Analyzer.choose_random_message_for_category(non_interesting_data)
         chosen_non_interesting_to_dicts = Analyzer.msgs_to_dicts(chosen_non_interesting)
 
         self.producer.publish_message("interesting", chosen_interesting_to_dicts)
