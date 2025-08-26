@@ -1,0 +1,87 @@
+version: "3.9"
+
+services:
+  kafka:
+    image: bitnami/kafka:3.7
+    container_name: kafka
+    hostname: kafka
+    networks:
+      - 20news-net
+    ports:
+      - "9092:9092"
+    environment:
+      - KAFKA_CFG_NODE_ID=1
+      - KAFKA_CFG_PROCESS_ROLES=broker,controller
+      - KAFKA_CFG_CONTROLLER_QUORUM_VOTERS=1@kafka:9093
+      - KAFKA_CFG_LISTENERS=PLAINTEXT://:9092,CONTROLLER://:9093
+      - KAFKA_CFG_ADVERTISED_LISTENERS=PLAINTEXT://kafka:9092
+      - KAFKA_CFG_CONTROLLER_LISTENER_NAMES=CONTROLLER
+      - KAFKA_CFG_AUTO_CREATE_TOPICS_ENABLE=true
+    healthcheck:
+      test: [ "CMD", "kafka-topics.sh", "--bootstrap-server", "localhost:9092", "--list" ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  mongo:
+    image: mongo:latest
+    container_name: mongo
+    hostname: mongo
+    networks:
+      - 20news-net
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  publisher:
+    depends_on:
+      kafka:
+        condition: service_healthy
+    build: ./apps/publisher
+    image: avigoldshtein/publisher:latest
+    container_name: publisher-con
+    networks:
+      - 20news-net
+    environment:
+      - KAFKA_BOOTSTRAP=kafka:9092
+    ports:
+      - "8000:8000"
+
+  interesting_sub:
+    build: ./apps/subsriber_interesting
+    image: avigoldshtein/subsriber_interesting:latest
+    container_name: interesting_sub
+    networks:
+      - 20news-net
+    environment:
+      - KAFKA_BOOTSTRAP=kafka:9092
+      - MONGO_URI=mongodb://mongo:27017
+      - MONGO_DB=twenty_news
+    ports:
+      - "8002:8002"
+    depends_on:
+      - kafka
+      - mongo
+
+  non_interesting_sub:
+    build: ./apps/subsriber_non_nteresting
+    image: avigoldshtein/subsriber_non_nteresting:latest
+    container_name: non_interesting_sub
+    networks:
+      - 20news-net
+    environment:
+      - KAFKA_BOOTSTRAP=kafka:9092
+      - MONGO_URI=mongodb://mongo:27017
+      - MONGO_DB=twenty_news
+    ports:
+      - "8001:8001"
+    depends_on:
+      - kafka
+      - mongo
+
+volumes:
+  mongo_data:
+
+networks:
+  20news-net:

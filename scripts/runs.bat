@@ -32,3 +32,8 @@ docker run -d --name interesting_sub --network 20news-net -e KAFKA_BOOTSTRAP=kaf
 docker run -d --name non_interesting_sub --network 20news-net -e KAFKA_BOOTSTRAP=kafka:9092 -e MONGO_URI=mongodb://mongo:27017 -e MONGO_DB=twenty_news -p 8001:8001 avigoldshtein/subsriber_non_nteresting:latest
 
 
+
+
+@REM building with docker compose
+cd C:\Users\a0548\Studies_\part_two\projects\kafka-pub-sub
+docker compose up --build
