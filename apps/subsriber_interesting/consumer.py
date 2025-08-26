@@ -6,6 +6,7 @@ import os
 class Consumer:
     @staticmethod
     def get_consumer_events(topic = "interesting"):
+        """return an object with all the last events waiting in the kafka server for the specified topic"""
         bootstrap_server = os.getenv("KAFKA_BOOTSTRAP")
         return KafkaConsumer(topic,
                                          group_id='my-group',

@@ -20,4 +20,3 @@ class Producer:
         """
         self.__producer.send(topic, dataset)
         self.__producer.flush()
-

@@ -5,15 +5,6 @@ import re
 class Analyzer:
 
     @staticmethod
-    def choose_random_messages(dataset: list, amount = 20):
-        chosen_mags = []
-        for i in range(amount):
-            rnd = random.randrange(len(dataset))
-            chosen_msg = dataset.pop(rnd)
-            chosen_mags.append(chosen_msg)
-        return chosen_mags
-
-    @staticmethod
     def choose_random_message_for_category(dataset: dict) -> list:
         """
         choose one random msg for every category

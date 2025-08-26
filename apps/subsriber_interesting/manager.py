@@ -8,6 +8,10 @@ class Manager:
         self.dal = MsgDal()
 
     def consume(self) -> dict:
+        """
+        handle the flow of consuming the events
+        collecting them together and insert them to the db
+        """
         events = Consumer.get_consumer_events()
         all_messages = []
 
@@ -25,4 +29,5 @@ class Manager:
         return {"msg": "there is no data to insert"}
 
     def get_collection_data(self) -> list:
+        """return the hole collection data linked to the server"""
         return self.dal.get_collection_data()
